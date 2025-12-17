@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة المحتوى الآمن للأطفال</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: url('WhatsApp Image 2025-12-17 at 4.10.58 PM.jpeg') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            transition: background 0.3s ease;
+            position: relative;
+            overflow-x: hidden;
+        }
+        body.girls-theme {
+            background: url('WhatsApp Image 2025-12-17 at 4.10.58 PM (1).jpeg') no-repeat center center fixed;
+            background-size: cover;
+        }
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            background: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            color: #3498db;
+        }
+        .theme-toggle:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+        }
+        .container {
+            width: 100%;
+            max-width: 900px;
+            position: relative;
+            z-index: 1;
+        }
+        .login-container,
+        .content-container {
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            display: block;
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            background: rgba(255, 255, 255, 0.85);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        .content-container {
+            display: none;
+        }
+        body.girls-theme .login-container,
+        body.girls-theme .content-container {
+            background: rgba(255, 218, 238, 0.85);
+            border-color: rgba(255, 182, 193, 0.6);
+        }
+        .login-container h2, .content-container h2 {
+            color: #2c3e50;
+            margin-bottom: 25px;
+            font-size: 24px;
+            font-weight: 700;
+        }
+        body.girls-theme .login-container h2,
+        body.girls-theme .content-container h2 {
+            color: #ff69b4;
+        }
+        .form-group {
+            margin-bottom: 20px;
+            text-align: right;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            color: #2c3e50;
+            font-weight: 600;
+            font-size: 15px;
+        }
+        body.girls-theme .form-group label {
+            color: #ff69b4;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 15px;
+            background: rgba(255, 255, 255, 0.7);
+            transition: border-color 0.3s ease;
+            direction: ltr;
+            text-align: left;
+        }
+        body.girls-theme .form-group input {
+            background: rgba(255, 240, 245, 0.7);
+            border-color: #f8c7d6;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+        body.girls-theme .form-group input:focus {
+            border-color: #ff69b4;
+        }
+        .form-group input.error {
+            border-color: #e53e3e;
+        }
+        .error-message {
+            color: #e53e3e;
+            font-size: 13px;
+            margin-top: 4px;
+            text-align: right;
+            display: none;
+        }
+        .submit-btn {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin-top: 8px;
+            width: 100%;
+        }
+        body.girls-theme .submit-btn {
+            background: linear-gradient(135deg, #ff69b4 0%, #9932cc 100%);
+        }
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(52, 152, 219, 0.3);
+        }
+        .platforms-section {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+        .platform {
+            border-radius: 18px;
+            padding: 18px 15px;
+            width: 160px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border: 2px solid #e2e8f0;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+        }
+        body.girls-theme .platform {
+            background: rgba(255, 218, 238, 0.8);
+            border-color: #ffb6c1;
+        }
+        .platform:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+        }
+        .platform.youtube {
+            background: white;
+            color: #333;
+        }
+        .platform.tiktok {
+            background: #000000;
+            color: white;
+            border-color: #333;
+        }
+        .platform-icon {
+            width: 100%;
+            height: auto;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 5px;
+        }
+        .platform-icon img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            max-height: 140px;
+        }
+        .platform-content {
+            padding: 0 12px 12px 12px;
+            text-align: center;
+            width: 100%;
+        }
+        .platform p {
+            font-size: 13px;
+            line-height: 1.4;
+            margin: 0;
+        }
+        .safety-badge {
+            background: #2c3e50;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 18px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-top: 8px;
+            display: inline-block;
+        }
+        body.girls-theme .safety-badge {
+            background: #ff69b4;
+        }
+        .youtube-page, .tiktok-page {
+            background: transparent;
+            display: none;
+            width: 100%;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            overflow-y: auto;
+        }
+        .platform-logo-container {
+            padding: 40px 0 20px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .platform-logo {
+            max-width: 200px;
+            max-height: 200px;
+            margin: 0 auto;
+            display: block;
+            object-fit: contain;
+        }
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            padding: 20px;
+            justify-content: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .video-card {
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+            transition: transform 0.2s ease;
+            cursor: pointer;
+            width: 100%;
+            max-width: 500px;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .tiktok-page .video-card {
+            background: rgba(26, 26, 26, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .video-card:hover {
+            transform: translateY(-6px);
+        }
+        .video-preview {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .video-preview iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            cursor: pointer;
+        }
+        .video-info {
+            padding: 18px;
+            text-align: right;
+        }
+        .video-title {
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 16px;
+            line-height: 1.4;
+            color: #2c3e50;
+        }
+        body.girls-theme .video-title {
+            color: #ff69b4;
+        }
+        .video-description {
+            font-size: 14px;
+            line-height: 1.4;
+            margin-bottom: 12px;
+            color: #7f8c8d;
+        }
+        body.girls-theme .video-description {
+            color: #c478ea;
+        }
+        .back-btn {
+            border: none;
+            padding: 14px 28px;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 25px auto;
+            transition: background 0.2s ease;
+            width: auto;
+            display: inline-block;
+            background: #2c3e50;
+            color: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        body.girls-theme .back-btn {
+            background: #ff69b4;
+        }
+        .back-btn:hover {
+            background: #1a252f;
+        }
+        body.girls-theme .back-btn:hover {
+            background: #ff1493;
+        }
+        .tiktok-page .back-btn {
+            background: #ff4757;
+            color: white;
+        }
+        .tiktok-page .back-btn:hover {
+            background: #ff2e43;
+        }
+        .initube-logo {
+            position: fixed;
+            top: 10px;
+            left: 20px;
+            width: 150px;
+            height: auto;
+            z-index: 100;
+            pointer-events: none;
+            opacity: 0.8;
+        }
+        .initube-logo img {
+            width: 100%;
+            height: auto;
+        }
+        
+        /* Fullscreen overlay styles */
+        .fullscreen-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            display: none;
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 0;
+            margin: 0;
+        }
+        .fullscreen-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        .fullscreen-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: #000;
+        }
+        .close-fullscreen {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2001;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+        }
+        
+        @media (max-width: 768px) {
+            .theme-toggle { top: 15px; right: 15px; padding: 6px 12px; font-size: 12px; }
+            .platforms-section { gap: 20px; }
+            .platform { width: 140px; padding: 15px 12px; height: 180px; }
+            .platform-icon img { max-height: 120px; }
+            .platform-logo { max-width: 160px; max-height: 160px; margin: 0 auto; }
+            .videos-grid { grid-template-columns: 1fr; gap: 20px; padding: 15px; }
+            .close-fullscreen { top: 15px; right: 15px; width: 40px; height: 40px; font-size: 20px; }
+        }
+        @media (max-width: 480px) {
+            .theme-toggle { top: 12px; right: 12px; padding: 5px 10px; font-size: 11px; }
+            body { padding: 10px; }
+            .login-container, .content-container { padding: 20px 15px; }
+            .login-container h2, .content-container h2 { font-size: 22px; margin-bottom: 20px; }
+            .platforms-section { gap: 15px; }
+            .platform { width: 125px; padding: 12px 10px; height: 165px; }
+            .platform-icon img { max-height: 100px; }
+            .platform p { font-size: 12px; }
+            .safety-badge { font-size: 10px; padding: 5px 12px; }
+            .platform-logo { max-width: 140px; max-height: 140px; margin: 0 auto; }
+            .video-title { font-size: 15px; }
+            .video-description { font-size: 13px; }
+            .back-btn { padding: 12px 24px; font-size: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- شعار initube -->
+    <div class="initube-logo">
+        <img src="WhatsApp_Image_2025-12-17_at_12.36.22_PM-removebg-preview.png" alt="initube logo">
+    </div>
+    
+    <!-- زرار تغيير الموضوع -->
+    <button class="theme-toggle" id="themeToggle">تغيير إلى ألوان البنات</button>
+    
+    <div class="container">
+        <!-- صفحة تسجيل الدخول -->
+        <div class="login-container" id="loginPage">
+            <h2>مرحباً بك في منصتنا الآمنة!</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="name">الاسم الكامل:</label>
+                    <input type="text" id="name" name="name" placeholder="أدخل اسمك الكامل">
+                    <div class="error-message" id="nameError">الاسم يجب أن يحتوي على حرفين على الأقل</div>
+                </div>
+                <div class="form-group">
+                    <label for="email">البريد الإلكتروني:</label>
+                    <input type="email" id="email" name="email" placeholder="example@email.com">
+                    <div class="error-message" id="emailError">يرجى إدخال بريد إلكتروني صالح يحتوي على @</div>
+                </div>
+                <div class="form-group">
+                    <label for="age">العمر:</label>
+                    <input type="number" id="age" name="age" min="6" max="14" placeholder="أدخل عمرك">
+                    <div class="error-message" id="ageError">العمر يجب أن يكون بين 6 و 14 سنة</div>
+                </div>
+                <button type="submit" class="submit-btn">الدخول إلى المنصة</button>
+            </form>
+        </div>
+        
+        <!-- صفحة المحتوى الرئيسية -->
+        <div class="content-container" id="contentPage">
+            <h2>مرحباً بك في منصتنا الآمنة للأطفال!</h2>
+            <div class="platforms-section">
+                <div class="platform youtube" onclick="showYouTubePage()">
+                    <div class="platform-icon">
+                        <img src="271269701669819087-removebg-preview.png" alt="YouTube">
+                    </div>
+                    <div class="platform-content">
+                        <p>موارد تعليمية وترفيهية آمنة للأطفال</p>
+                        <div class="safety-badge">بدون عنف</div>
+                    </div>
+                </div>
+                <div class="platform tiktok" onclick="showTikTokPage()">
+                    <div class="platform-icon">
+                        <img src="20190416052309239-removebg-preview.png" alt="TikTok">
+                    </div>
+                    <div class="platform-content">
+                        <p>محتوى مرح وآمن خصيصاً للأطفال</p>
+                        <div class="safety-badge">بدون عنف</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- صفحة اليوتيوب -->
+    <div class="youtube-page" id="youtubePage">
+        <div class="platform-logo-container">
+            <img src="271269701669819087-removebg-preview.png" alt="YouTube" class="platform-logo">
+        </div>
+        <button class="back-btn" onclick="hideAllPages(); showContentPage()">العودة إلى المنصة</button>
+        <div class="videos-grid" id="youtubeGrid"></div>
+    </div>
+    
+    <!-- صفحة التيك توك -->
+    <div class="tiktok-page" id="tiktokPage">
+        <div class="platform-logo-container">
+            <img src="20190416052309239-removebg-preview.png" alt="TikTok" class="platform-logo">
+        </div>
+        <button class="back-btn" onclick="hideAllPages(); showContentPage()">العودة إلى المنصة</button>
+        <div class="videos-grid" id="tiktokGrid"></div>
+    </div>
+    
+    <!-- Fullscreen overlay -->
+    <div class="fullscreen-overlay" id="fullscreenOverlay">
+        <div class="fullscreen-container">
+            <iframe class="fullscreen-iframe" id="fullscreenIframe" allowfullscreen></iframe>
+            <button class="close-fullscreen" id="closeFullscreen">×</button>
+        </div>
+    </div>
+
+    <script>
+        const loginForm = document.getElementById('loginForm');
+        const loginPage = document.getElementById('loginPage');
+        const contentPage = document.getElementById('contentPage');
+        const youtubePage = document.getElementById('youtubePage');
+        const tiktokPage = document.getElementById('tiktokPage');
+        const youtubeGrid = document.getElementById('youtubeGrid');
+        const tiktokGrid = document.getElementById('tiktokGrid');
+        const themeToggle = document.getElementById('themeToggle');
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        const ageInput = document.getElementById('age');
+        const nameError = document.getElementById('nameError');
+        const emailError = document.getElementById('emailError');
+        const ageError = document.getElementById('ageError');
+        
+        // Fullscreen elements
+        const fullscreenOverlay = document.getElementById('fullscreenOverlay');
+        const fullscreenIframe = document.getElementById('fullscreenIframe');
+        const closeFullscreen = document.getElementById('closeFullscreen');
+        
+        let isGirlsTheme = false;
+        
+        // دوال إدارة الصفحات
+        function hideAllPages() {
+            loginPage.style.display = 'none';
+            contentPage.style.display = 'none';
+            youtubePage.style.display = 'none';
+            tiktokPage.style.display = 'none';
+        }
+        
+        function showContentPage() {
+            contentPage.style.display = 'block';
+        }
+        
+        function toggleTheme() {
+            if (isGirlsTheme) {
+                document.body.classList.remove('girls-theme');
+                themeToggle.textContent = 'تغيير إلى ألوان البنات';
+                isGirlsTheme = false;
+            } else {
+                document.body.classList.add('girls-theme');
+                themeToggle.textContent = 'تغيير إلى ألوان الأولاد';
+                isGirlsTheme = true;
+            }
+        }
+        
+        themeToggle.addEventListener('click', toggleTheme);
+        
+        // دوال التحقق من المدخلات
+        function validateName(name) { return name.trim().length >= 2; }
+        function validateEmail(email) { const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; return emailRegex.test(email); }
+        function validateAge(age) { const ageNum = parseInt(age); return !isNaN(ageNum) && ageNum >= 6 && ageNum <= 14; }
+        
+        function showError(element, messageElement, isValid) {
+            if (isValid) {
+                element.classList.remove('error');
+                messageElement.style.display = 'none';
+            } else {
+                element.classList.add('error');
+                messageElement.style.display = 'block';
+            }
+        }
+        
+        nameInput.addEventListener('blur', () => showError(nameInput, nameError, validateName(nameInput.value)));
+        emailInput.addEventListener('blur', () => showError(emailInput, emailError, validateEmail(emailInput.value)));
+        ageInput.addEventListener('blur', () => showError(ageInput, ageError, validateAge(ageInput.value)));
+        
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nameValid = validateName(nameInput.value);
+            const emailValid = validateEmail(emailInput.value);
+            const ageValid = validateAge(ageInput.value);
+            showError(nameInput, nameError, nameValid);
+            showError(emailInput, emailError, emailValid);
+            showError(ageInput, ageError, ageValid);
+            if (nameValid && emailValid && ageValid) {
+                hideAllPages();
+                contentPage.style.display = 'block';
+            }
+        });
+        
+        // دوال إنشاء بطاقات الفيديو
+        function createVideoCards(videos, container, platform) {
+            container.innerHTML = '';
+            videos.forEach(video => {
+                const card = document.createElement('div');
+                card.className = 'video-card';
+                if (platform === 'tiktok') {
+                    card.style.background = 'rgba(26, 26, 26, 0.92)';
+                    card.style.border = '1px solid rgba(255, 255, 255, 0.1)';
+                }
+                
+                let titleColor = platform === 'tiktok' ? 'white' : '#2c3e50';
+                let descriptionColor = platform === 'tiktok' ? '#e0e0e0' : '#7f8c8d';
+                if (isGirlsTheme && platform !== 'tiktok') {
+                    titleColor = '#ff69b4';
+                    descriptionColor = '#c478ea';
+                }
+                
+                // إنشاء iframe بناءً على نوع المنصة
+                let iframeHtml = '';
+                if (platform === 'youtube') {
+                    const videoId = extractYouTubeId(video.url);
+                    iframeHtml = `<iframe src="https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1" title="${video.title}" allowfullscreen></iframe>`;
+                } else if (platform === 'tiktok') {
+                    iframeHtml = `<iframe src="${video.url}" title="${video.title}" allowfullscreen></iframe>`;
+                }
+                
+                card.innerHTML = `
+                    <div class="video-preview">
+                        ${iframeHtml}
+                    </div>
+                    <div class="video-info">
+                        <div class="video-title" style="color: ${titleColor};">${video.title}</div>
+                        <div class="video-description" style="color: ${descriptionColor};">${video.description}</div>
+                    </div>
+                `;
+                
+                // إضافة حدث النقر على البطاقة بالكامل لفتح الفيديو في وضع ملء الشاشة
+                card.addEventListener('click', () => {
+                    openFullscreen(video, platform);
+                });
+                
+                container.appendChild(card);
+            });
+        }
+        
+        // دالة لاستخراج معرف الفيديو من رابط يوتيوب
+        function extractYouTubeId(url) {
+            const regExp = /^.*(youtu\.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#\&\?]*).*/;
+            const match = url.match(regExp);
+            return (match && match[2].length === 11) ? match[2] : null;
+        }
+        
+        // دالة فتح الفيديو في وضع ملء الشاشة
+        function openFullscreen(video, platform) {
+            let embedUrl = '';
+            
+            if (platform === 'youtube') {
+                const videoId = extractYouTubeId(video.url);
+                embedUrl = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1`;
+            } else if (platform === 'tiktok') {
+                embedUrl = video.url;
+            }
+            
+            fullscreenIframe.src = embedUrl;
+            fullscreenOverlay.style.display = 'flex';
+            
+            // منع التمرير في الخلفية
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // إغلاق وضع ملء الشاشة
+        function closeFullscreenMode() {
+            fullscreenOverlay.style.display = 'none';
+            fullscreenIframe.src = '';
+            document.body.style.overflow = 'auto';
+        }
+        
+        closeFullscreen.addEventListener('click', closeFullscreenMode);
+        
+        // إغلاق عند الضغط على ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && fullscreenOverlay.style.display === 'flex') {
+                closeFullscreenMode();
+            }
+        });
+        
+        // عرض صفحات المنصات
+        function showYouTubePage() {
+            const youtubeVideos = [
+                { 
+                    title: "قصص أطفال مسلية", 
+                    description: "قصص ممتعة وآمنة تساعد الأطفال على التعلم والترفيه.", 
+                    url: "https://youtu.be/VWcqKeuOeAY?si=sSysiH_YcVHv5prc" 
+                },
+                { 
+                    title: "فيديو تعليمي للأطفال", 
+                    description: "محتوى تعليمي آمن وممتع للأطفال بدون أي مشاهد عنف.", 
+                    url: "https://www.youtube.com/watch?v=jNQXAC9IVRw" 
+                }
+            ];
+            createVideoCards(youtubeVideos, youtubeGrid, 'youtube');
+            hideAllPages();
+            youtubePage.style.display = 'block';
+        }
+        
+        function showTikTokPage() {
+            const tiktokVideos = [
+                { 
+                    title: "رقصات للأطفال", 
+                    description: "رقصات بسيطة وآمنة للأطفال بدون أي محتوى عنيف.", 
+                    url: "https://www.tiktok.com/embed/v2/7318338852206694683" 
+                },
+                { 
+                    title: "تحديات مسلية", 
+                    description: "تحديات آمنة وممتعة مصممة خصيصاً للأطفال.", 
+                    url: "https://www.tiktok.com/embed/v2/7318338852206694683" 
+                }
+            ];
+            createVideoCards(tiktokVideos, tiktokGrid, 'tiktok');
+            hideAllPages();
+            tiktokPage.style.display = 'block';
+        }
+        
+        // دعم الاستجابة
+        function makeResponsive() {}
+        window.addEventListener('load', makeResponsive);
+        window.addEventListener('resize', makeResponsive);
+    </script>
+</body>
+</html>
+
